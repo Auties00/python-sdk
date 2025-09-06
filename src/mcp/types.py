@@ -714,14 +714,6 @@ class AudioContent(BaseModel):
     model_config = ConfigDict(extra="allow")
 
 
-class SamplingMessage(BaseModel):
-    """Describes a message issued to or received from an LLM API."""
-
-    role: Role
-    content: TextContent | ImageContent | AudioContent
-    model_config = ConfigDict(extra="allow")
-
-
 class EmbeddedResource(BaseModel):
     """
     The contents of a resource, embedded into a prompt or tool call result.
@@ -757,6 +749,12 @@ ContentBlock = TextContent | ImageContent | AudioContent | ResourceLink | Embedd
 Content: TypeAlias = ContentBlock
 # """DEPRECATED: Content is deprecated, you should use ContentBlock directly."""
 
+class SamplingMessage(BaseModel):
+    """Describes a message issued to or received from an LLM API."""
+
+    role: Role
+    content: ContentBlock
+    model_config = ConfigDict(extra="allow")
 
 class PromptMessage(BaseModel):
     """Describes a message returned as part of a prompt."""
